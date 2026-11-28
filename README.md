@@ -17,3 +17,13 @@ bin/rails db:create db:migrate
 RAILS_ENV=test bin/rails db:create db:schema:load
 bundle exec rspec
 ```
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md), and please report security problems
+privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
