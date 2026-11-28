@@ -9,6 +9,7 @@ Gem::Specification.new do |spec|
   spec.description = "Rails engine behind Cayado: churches, staff accounts with password and authenticator sign-in, " \
                      "and the planning API (vision, sermon series, ministry alignment, roadmap, church health)."
   spec.homepage    = "https://github.com/5stones-io/cayado"
+  spec.license     = "MIT"
 
   spec.metadata = {
     "source_code_uri" => "https://github.com/5stones-io/cayado",

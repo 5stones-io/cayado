@@ -3,8 +3,8 @@ require "rails_helper"
 RSpec.describe "Notify team about a sermon series", type: :request do
   let(:church) { create(:church, slug: "jcc") }
   let(:pastor) { create(:membership, :admin, church: church, account: create(:account, first_name: "David", last_name: "Chen")) }
-  let(:sarah) { create(:membership, church: church, account: create(:account, email: "sarah@jcc.org", first_name: "Sarah", last_name: "Whitfield")) }
-  let(:elena) { create(:membership, church: church, account: create(:account, email: "elena@jcc.org", first_name: "Elena", last_name: "Park")) }
+  let(:sarah) { create(:membership, church: church, account: create(:account, email: "sarah@jcc.example", first_name: "Sarah", last_name: "Whitfield")) }
+  let(:elena) { create(:membership, church: church, account: create(:account, email: "elena@jcc.example", first_name: "Elena", last_name: "Park")) }
   let(:series) { create(:sermon_series, church: church, title: "Rooted") }
 
   before do
@@ -46,7 +46,7 @@ RSpec.describe "Notify team about a sermon series", type: :request do
       expect(json["notified"]).to eq(2)
       expect(TeamEmail).to have_received(:heads_up).twice
       expect(TeamEmail).to have_received(:heads_up).with(
-        to: "sarah@jcc.org", church_name: church.brand_name, subject: "Heads up — Rooted is on the calendar.",
+        to: "sarah@jcc.example", church_name: church.brand_name, subject: "Heads up — Rooted is on the calendar.",
         body: a_string_ending_with("— David Chen"), link: a_string_including("sermons")
       )
 

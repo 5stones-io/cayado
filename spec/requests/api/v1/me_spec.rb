@@ -56,12 +56,12 @@ RSpec.describe "GET /api/v1/tenant", type: :request do
 
   it "gives the verified primary custom domain as its address" do
     church = create(:church, slug: "jcc")
-    create(:custom_domain, :verified, church: church, hostname: "plan.jcc.org", primary: true)
+    create(:custom_domain, :verified, church: church, hostname: "plan.jcc.example", primary: true)
     use_tenant_host!(church)
 
     get "/api/v1/tenant"
 
-    expect(json["hostname"]).to eq("plan.jcc.org")
+    expect(json["hostname"]).to eq("plan.jcc.example")
   end
 
   it "is a 404 for an address that isn't a church" do
