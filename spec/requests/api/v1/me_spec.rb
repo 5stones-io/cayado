@@ -7,13 +7,13 @@ RSpec.describe "GET /api/v1/me", type: :request do
   before { use_tenant_host!(church) }
 
   it "says who's signed in and what they are at this church" do
-    create(:membership, :admin, account: account, church: church, title: "Lead Pastor")
+    membership = create(:membership, :admin, account: account, church: church, title: "Lead Pastor")
 
     get "/api/v1/me", headers: auth_headers(account)
 
     expect(response).to have_http_status(:ok)
     expect(json).to eq(
-      "id" => account.id, "email" => "maya@example.com", "first_name" => "Maya", "last_name" => "Okafor",
+      "id" => account.id, "membership_id" => membership.id, "email" => "maya@example.com", "first_name" => "Maya", "last_name" => "Okafor",
       "name" => "Maya Okafor", "role" => "admin", "title" => "Lead Pastor", "admin" => true,
       "church" => { "name" => "Jubilee", "slug" => "jcc", "timezone" => "America/New_York", "location" => "Fairfax, VA" }
     )
