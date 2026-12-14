@@ -9,6 +9,9 @@ module Cayado
           church = Current.church
           render json: {
             id: account.id,
+            # Matches `membership_id` on people elsewhere (slot leads,
+            # comment authors): which of them is you.
+            membership_id: membership.id,
             email: account.email,
             first_name: account.first_name,
             last_name: account.last_name,
